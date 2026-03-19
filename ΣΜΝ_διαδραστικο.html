@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ΣΜΝ — Βιολογία Α΄ Λυκείου</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* BIO-EDU DESIGN SYSTEM v1.0 */
+:root{
+  --ink:#0e1c2e;--navy:#0f2942;--blue:#1b5fad;--blue-lt:#dbe8ff;
+  --teal:#0b8793;--teal-lt:#c2ebf0;--red:#c0392b;--red-lt:#fae5e3;
+  --amber:#b06a00;--amber-lt:#fff0cc;--green:#1a6b3a;--green-lt:#d0f0dc;
+  --purple:#5b3fa0;--purple-lt:#e8e0ff;--sage:#2e6b5a;--sage-lt:#d0ebe4;
+  --white:#fff;--off:#f4f8fc;--mid:#4a5e78;--muted:#8a9bb5;
+  --border:rgba(30,58,95,.12);--shadow:0 4px 24px rgba(14,28,46,.10);
+  --shadow-sm:0 2px 10px rgba(14,28,46,.07);--r:14px;--r-sm:8px;
+  --accent:#c0392b;--accent-lt:#fae5e3;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--off);color:var(--ink);min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:'Literata',serif;line-height:1.2}
+
+.site-nav{position:sticky;top:0;z-index:200;background:rgba(15,41,66,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(192,57,43,.25);display:flex;align-items:center;height:56px;padding:0 1.5rem;gap:.25rem}
+.nav-home{font-family:'Literata',serif;font-size:.9rem;color:var(--teal-lt);margin-right:auto;white-space:nowrap;text-decoration:none}
+.nav-home:hover{color:var(--white)}
+.nav-home span{color:rgba(255,255,255,.5)}
+.nav-btn{background:transparent;border:none;color:var(--muted);padding:.35rem .7rem;border-radius:20px;cursor:pointer;font-family:'Sora',sans-serif;font-size:.75rem;font-weight:600;transition:all .2s;white-space:nowrap}
+.nav-btn:hover{color:var(--teal-lt);background:rgba(192,57,43,.15)}
+.nav-btn.active{color:var(--white);background:var(--accent)}
+
+.page{display:none;animation:fadeUp .4s ease}
+.page.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#163a60 100%);padding:4rem 2.5rem 3rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(192,57,43,.2) 0%,transparent 65%)}
+.hero-tag{display:inline-block;background:rgba(192,57,43,.2);border:1px solid rgba(192,57,43,.45);color:#ffd0cc;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .9rem;border-radius:30px;margin-bottom:1.2rem;position:relative}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);color:var(--white);position:relative;line-height:1.15;margin-bottom:.7rem}
+.hero h1 em{color:#ffd0cc;font-style:italic}
+.hero p{font-size:1rem;color:var(--muted);max-width:560px;margin:0 auto;position:relative}
+
+.wrap{max-width:1060px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+.sec-eye{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:.4rem}
+.sec-h{font-size:clamp(1.6rem,3.5vw,2.4rem);color:var(--ink);margin-bottom:.4rem}
+.sec-sub{font-size:.95rem;color:var(--muted);font-style:italic;margin-bottom:2rem}
+.divider{height:1px;background:var(--border);margin:2rem 0}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(14,28,46,.14)}
+.card-head{padding:.9rem 1.1rem;display:flex;align-items:center;gap:.8rem}
+.card-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.card-head h3{font-size:.95rem;font-weight:700;color:var(--ink);line-height:1.3}
+.badge{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:.15rem .5rem;border-radius:4px;display:inline-block;margin-top:.15rem}
+.card-body{padding:.2rem 1.1rem 1.1rem}
+.card-body p{font-size:.85rem;color:var(--mid);line-height:1.6;margin-bottom:.7rem}
+.expand-hint{font-size:.72rem;color:var(--accent);font-weight:600;cursor:pointer}
+.expand-hint::after{content:" ▼ Λεπτομέρειες"}
+.card.open .expand-hint::after{content:" ▲ Σύμπτυξη"}
+.detail{display:none;border-top:1px solid var(--border);padding:.8rem 1.1rem 1rem;background:var(--off)}
+.card.open .detail{display:block}
+.detail h5{font-size:.78rem;font-weight:700;color:var(--ink);margin:.5rem 0 .25rem;text-transform:uppercase;letter-spacing:.06em}
+.detail p{font-size:.83rem;color:var(--mid);line-height:1.6}
+.detail ul{list-style:none;display:flex;flex-direction:column;gap:.2rem;padding-left:.2rem}
+.detail li{font-size:.82rem;color:var(--mid);line-height:1.5}
+.detail li::before{content:"❯ ";color:var(--accent);font-weight:700}
+
+.info{border-radius:var(--r-sm);padding:1rem 1.2rem;margin:1rem 0;border-left:4px solid}
+.info h4{font-size:.9rem;font-weight:700;margin-bottom:.4rem}
+.info p,.info li{font-size:.87rem;line-height:1.65}
+.info.teal{background:rgba(11,135,147,.08);border-color:var(--teal);color:var(--teal)}
+.info.green{background:var(--green-lt);border-color:var(--green);color:var(--green)}
+.info.amber{background:var(--amber-lt);border-color:var(--amber);color:var(--amber)}
+.info.red{background:var(--red-lt);border-color:var(--red);color:var(--red)}
+.info.blue{background:var(--blue-lt);border-color:var(--blue);color:var(--blue)}
+.info.purple{background:var(--purple-lt);border-color:var(--purple);color:var(--purple)}
+
+.tbl-wrap{overflow-x:auto;border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;background:var(--white);box-shadow:var(--shadow);border-radius:var(--r);overflow:hidden;font-size:.84rem}
+thead tr{background:var(--navy)}
+th{padding:.75rem 1rem;text-align:left;color:var(--white);font-weight:700;font-size:.78rem;letter-spacing:.04em}
+th:first-child{background:var(--accent)}
+td{padding:.65rem 1rem;border-bottom:1px solid var(--border);vertical-align:top;color:var(--mid)}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:rgba(244,248,252,.7)}
+td:first-child{font-weight:700;color:var(--ink)}
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:620px){.vs-grid{grid-template-columns:1fr}}
+.vs-card{border-radius:var(--r);padding:1.5rem;border:2px solid}
+.vs-no h3{color:var(--red);border-color:var(--red);background:var(--red-lt)}
+.vs-no li{background:rgba(192,57,43,.07);color:var(--red)}
+.vs-no li::before{content:"✗ "}
+.vs-yes h3{color:var(--green);border-color:var(--green);background:var(--green-lt)}
+.vs-yes li{background:rgba(26,107,58,.07);color:var(--green);font-weight:600}
+.vs-yes li::before{content:"✓ "}
+.vs-card h3{font-size:1.05rem;font-weight:700;margin-bottom:1rem}
+.vs-card ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.vs-card li{font-size:.87rem;padding:.3rem .5rem;border-radius:6px}
+
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.feat{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:1.3rem;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.feat::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent)}
+.feat-icon{font-size:2rem;margin-bottom:.7rem}
+.feat h4{font-size:.95rem;font-weight:700;margin-bottom:.4rem;color:var(--ink)}
+.feat p{font-size:.82rem;color:var(--mid);line-height:1.55}
+
+/* HIV stages */
+.hiv-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.5rem 0}
+.hiv-stage{border-radius:var(--r-sm);padding:1rem;border:1px solid var(--border);background:var(--white);box-shadow:var(--shadow-sm)}
+.hiv-stage-num{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
+.hiv-stage h5{font-size:.9rem;font-weight:700;margin-bottom:.4rem;color:var(--ink)}
+.hiv-stage p{font-size:.82rem;color:var(--mid);line-height:1.55}
+
+/* Glossary */
+.glossary{display:flex;flex-direction:column;gap:.6rem}
+.gloss-item{background:var(--white);border-radius:var(--r-sm);border:1px solid var(--border);padding:.8rem 1rem;box-shadow:var(--shadow-sm)}
+.gloss-term{font-size:.85rem;font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.gloss-def{font-size:.82rem;color:var(--mid);line-height:1.55}
+.gloss-src{font-size:.7rem;color:var(--muted);font-style:italic;margin-top:.25rem}
+
+.quiz-q{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem 1.5rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.q-meta{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.4rem}
+.q-text{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.7rem;line-height:1.5}
+.q-opts{display:flex;flex-direction:column;gap:.4rem}
+.opt{background:var(--off);border:1.5px solid var(--border);border-radius:8px;padding:.6rem .9rem;cursor:pointer;font-size:.88rem;color:var(--mid);display:flex;align-items:center;gap:.6rem;transition:all .15s;font-family:'Sora',sans-serif}
+.opt:hover:not(:disabled){background:var(--red-lt);border-color:var(--red);color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt-ltr{width:26px;height:26px;border-radius:6px;background:var(--white);border:1.5px solid var(--muted);color:var(--muted);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.opt.correct{background:var(--green-lt);border-color:var(--green)}
+.opt.correct .opt-ltr{background:var(--green);border-color:var(--green);color:var(--white)}
+.opt.wrong{background:var(--red-lt);border-color:var(--red)}
+.opt.wrong .opt-ltr{background:var(--red);border-color:var(--red);color:var(--white)}
+.opt.reveal{background:rgba(26,107,58,.04);border-color:var(--green);opacity:.6}
+.q-fb{display:none;margin-top:.75rem;padding:.7rem 1rem;border-radius:8px;font-size:.86rem;line-height:1.6;font-weight:500}
+.q-fb.show-c{display:block;background:var(--green-lt);color:var(--green);border-left:3px solid var(--green)}
+.q-fb.show-w{display:block;background:var(--red-lt);color:var(--red);border-left:3px solid var(--red)}
+
+.progress-bar{position:fixed;top:56px;left:0;right:0;height:3px;background:rgba(255,255,255,.1);z-index:99}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .3s}
+.bnav{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);z-index:99;background:rgba(15,41,66,.93);backdrop-filter:blur(12px);border:1px solid rgba(192,57,43,.25);border-radius:40px;padding:.45rem .7rem;display:flex;gap:.25rem}
+.bnav-btn{background:transparent;border:none;color:var(--muted);padding:.35rem .65rem;border-radius:20px;cursor:pointer;font-size:.72rem;font-family:'Sora',sans-serif;font-weight:600;transition:all .2s;white-space:nowrap}
+.bnav-btn:hover{color:#ffd0cc}
+.bnav-btn.active{background:var(--accent);color:var(--white)}
+
+@media(max-width:640px){.nav-btn{display:none}.wrap{padding:1.5rem 1rem 5rem}.hero{padding:3rem 1.5rem 2.5rem}.card-grid,.feat-grid,.hiv-stages{grid-template-columns:1fr}.bnav{display:none}}
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="pbar" style="width:0%"></div></div>
+
+<nav class="site-nav">
+  <a class="nav-home" href="index.html">Βιολογία <span>Α΄ / Κεφ.12</span></a>
+  <button class="nav-btn active" onclick="go('home',this,0)">Αρχική</button>
+  <button class="nav-btn" onclick="go('diseases',this,1)">Νοσήματα</button>
+  <button class="nav-btn" onclick="go('hiv',this,2)">HIV/AIDS</button>
+  <button class="nav-btn" onclick="go('compare',this,3)">Πίνακας</button>
+  <button class="nav-btn" onclick="go('prevention',this,4)">Πρόληψη</button>
+  <button class="nav-btn" onclick="go('vs',this,5)">Αντισύλληψη vs ΣΜΝ</button>
+  <button class="nav-btn" onclick="go('glossary',this,6)">Λεξικό</button>
+  <button class="nav-btn" onclick="go('quiz',this,7)">Quiz</button>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div class="page on" id="p-home">
+  <div class="hero">
+    <div class="hero-tag">Κεφ. 12 · Αναπαραγωγή & Ανάπτυξη</div>
+    <h1>Σεξουαλικώς <em>Μεταδιδόμενα</em> Νοσήματα</h1>
+    <p>Αίτια · Συμπτώματα · Πρόληψη · HIV/AIDS αναλυτικά | Βιολογία Α΄ Λυκείου 2025–26</p>
+  </div>
+  <div class="wrap">
+    <div class="card-grid">
+      <div class="card" onclick="go('diseases',document.querySelectorAll('.nav-btn')[1],1)">
+        <div class="card-head"><div class="card-icon" style="background:var(--red-lt)">🦠</div><div><h3>Τα Νοσήματα</h3><span class="badge" style="background:var(--red-lt);color:var(--red)">8 ΣΜΝ</span></div></div>
+        <div class="card-body"><p>Γονόρροια, Σύφιλη, Χλαμύδια, AIDS/HIV, Κονδυλώματα, Γεν. Έρπης, Μυκητίαση, Ψείρες.</p><span style="font-size:.8rem;color:var(--accent);font-weight:600">Εξερεύνησε →</span></div>
+      </div>
+      <div class="card" onclick="go('hiv',document.querySelectorAll('.nav-btn')[2],2)">
+        <div class="card-head"><div class="card-icon" style="background:var(--red-lt)">🔬</div><div><h3>HIV/AIDS αναλυτικά</h3><span class="badge" style="background:var(--red-lt);color:var(--red)">Θετική Φωνή</span></div></div>
+        <div class="card-body"><p>3 στάδια, U=U, PrEP, PEP, αντιρετροϊκή αγωγή — σύγχρονες πληροφορίες.</p><span style="font-size:.8rem;color:var(--accent);font-weight:600">Μάθε περισσότερα →</span></div>
+      </div>
+      <div class="card" onclick="go('compare',document.querySelectorAll('.nav-btn')[3],3)">
+        <div class="card-head"><div class="card-icon" style="background:var(--teal-lt)">📊</div><div><h3>Συγκριτικός Πίνακας</h3><span class="badge" style="background:var(--teal-lt);color:var(--teal)">Πίνακας 12.1</span></div></div>
+        <div class="card-body"><p>Όλα τα ΣΜΝ σε έναν πίνακα — αίτιο, συμπτώματα, θεραπεία.</p><span style="font-size:.8rem;color:var(--accent);font-weight:600">Δες τον πίνακα →</span></div>
+      </div>
+      <div class="card" onclick="go('prevention',document.querySelectorAll('.nav-btn')[4],4)">
+        <div class="card-head"><div class="card-icon" style="background:var(--green-lt)">🛡️</div><div><h3>Πρόληψη</h3><span class="badge" style="background:var(--green-lt);color:var(--green)">Πώς Προστατευόμαστε</span></div></div>
+        <div class="card-body"><p>Προφυλακτικό, εμβολιασμός HPV, τακτικός έλεγχος, Checkpoint.</p><span style="font-size:.8rem;color:var(--accent);font-weight:600">Μάθε πώς →</span></div>
+      </div>
+      <div class="card" onclick="go('vs',document.querySelectorAll('.nav-btn')[5],5)">
+        <div class="card-head"><div class="card-icon" style="background:var(--purple-lt)">⚖️</div><div><h3>Αντισύλληψη vs ΣΜΝ</h3><span class="badge" style="background:var(--purple-lt);color:var(--purple)">Κρίσιμη Διάκριση</span></div></div>
+        <div class="card-body"><p>Ποιες μέθοδοι προστατεύουν και από ΣΜΝ; Η διάκριση που ορίζουν οι Οδηγίες ΙΕΠ.</p><span style="font-size:.8rem;color:var(--accent);font-weight:600">Δες τη διαφορά →</span></div>
+      </div>
+      <div class="card" onclick="go('glossary',document.querySelectorAll('.nav-btn')[6],6)">
+        <div class="card-head"><div class="card-icon" style="background:var(--amber-lt)">📖</div><div><h3>Λεξικό ΣΜΝ</h3><span class="badge" style="background:var(--amber-lt);color:var(--amber)">My Checkpoint</span></div></div>
+        <div class="card-body"><p>PrEP, PEP, U=U, TasP, οροθετικός — βασικοί όροι της σεξουαλικής υγείας.</p><span style="font-size:.8rem;color:var(--accent);font-weight:600">Άνοιξε το λεξικό →</span></div>
+      </div>
+      <div class="card" onclick="go('quiz',document.querySelectorAll('.nav-btn')[7],7)">
+        <div class="card-head"><div class="card-icon" style="background:var(--blue-lt)">📝</div><div><h3>Quiz</h3><span class="badge" style="background:var(--blue-lt);color:var(--blue)">8 Ερωτήσεις</span></div></div>
+        <div class="card-body"><p>Πολλαπλής επιλογής με άμεση επανατροφοδότηση.</p><span style="font-size:.8rem;color:var(--accent);font-weight:600">Ξεκίνα →</span></div>
+      </div>
+    </div>
+    <div class="info teal" style="margin-top:1.5rem">
+      <h4>📖 Πηγές</h4>
+      <p>Σχολικό Βιβλίο Βιολογίας Α΄ Λυκείου Κεφ. 12, Πίνακας 12.1 | Οδηγίες Διδασκαλίας ΙΕΠ 2025–26 | <a href="https://positivevoice.gr" target="_blank" style="color:var(--teal)">Θετική Φωνή — positivevoice.gr</a> | <a href="https://mycheckpoint.gr" target="_blank" style="color:var(--teal)">My Checkpoint — mycheckpoint.gr</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DISEASES ══ -->
+<div class="page" id="p-diseases">
+  <div class="wrap">
+    <div class="sec-eye">Κεφ. 12 · Πίνακας 12.1</div>
+    <h2 class="sec-h">Τα Σεξουαλικώς Μεταδιδόμενα Νοσήματα</h2>
+    <p class="sec-sub">Κλικ σε κάθε κάρτα για πλήρεις πληροφορίες</p>
+
+    <div class="sec-eye">Βακτηριακά</div>
+    <div class="card-grid" style="margin-bottom:1.5rem">
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-head"><div class="card-icon" style="background:var(--red-lt)">🔴</div><div><h3>Γονόρροια</h3><span class="badge" style="background:var(--red-lt);color:var(--red)">Βακτήριο</span></div></div>
+        <div class="card-body"><p><em>Neisseria gonorrheae</em> — Από τα συχνότερα ΣΜΝ παγκοσμίως.</p><span class="expand-hint"></span></div>
+        <div class="detail">
+          <h5>♂ Άνδρες</h5><p>Επώδυνη ούρηση, πυώδες έκκριμα από πέος (2–10 ημέρες μετά μόλυνση).</p>
+          <h5>♀ Γυναίκες</h5><p>Συνήθως <strong>ασυμπτωματική</strong>. Μη φυσιολογικά εκκρίματα, επώδυνη ούρηση.</p>
+          <h5>⚠ Επιπλοκές</h5><ul><li>Εξάπλωση σε σπερμ. πόρο → στειρότητα</li><li>Φλεγμονή σαλπίγγων</li><li>Αρθρίτιδα</li></ul>
+          <h5>💊 Θεραπεία</h5><p>Αντιβιοτικά — αποτελεσματική σε αρχικό στάδιο.</p>
+        </div>
+      </div>
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-head"><div class="card-icon" style="background:var(--amber-lt)">🟠</div><div><h3>Σύφιλη</h3><span class="badge" style="background:var(--amber-lt);color:var(--amber)">Βακτήριο · 3 Στάδια</span></div></div>
+        <div class="card-body"><p><em>Treponema pallidum</em> — Εξελίσσεται αθόρυβα σε 3 στάδια.</p><span class="expand-hint"></span></div>
+        <div class="detail">
+          <h5>1ο Στάδιο (~3 εβδ.)</h5><p>Ανώδυνη σκληρή πληγή — πολύ μολυσματική, εξαφανίζεται αλλά νόσος συνεχίζεται.</p>
+          <h5>2ο Στάδιο (~3 μήνες)</h5><p>Εξανθήματα σε όλο το σώμα, πυρετός, κόπωση.</p>
+          <h5>3ο Στάδιο (10–20 χρόνια)</h5><p>Βλάβες εγκεφάλου, καρδιάς — τύφλωση, άνοια, θάνατος.</p>
+          <h5>💊 Θεραπεία</h5><p>Πενικιλίνη — αποτελεσματική στα πρώτα στάδια. Στο 3ο βλάβη μη αναστρέψιμη.</p>
+        </div>
+      </div>
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-head"><div class="card-icon" style="background:var(--purple-lt)">🟣</div><div><h3>Χλαμύδια</h3><span class="badge" style="background:var(--purple-lt);color:var(--purple)">Βακτήριο</span></div></div>
+        <div class="card-body"><p><em>Chlamydia trachomatis</em> — Το πιο συχνό ΣΜΝ παγκοσμίως.</p><span class="expand-hint"></span></div>
+        <div class="detail">
+          <h5>♂ Άνδρες</h5><p>Τσούξιμο κατά ούρηση.</p>
+          <h5>♀ Γυναίκες</h5><p>Συνήθως <strong>ασυμπτωματική</strong>. Σε αρκετές κιτρινωπό δύσοσμο υγρό.</p>
+          <h5>⚠ Επιπλοκές</h5><ul><li>Φλεγμονή πυέλου → στείρωση</li><li>Μετάδοση σε νεογνό: επιπεφυκίτιδα, πνευμονία</li></ul>
+          <h5>💊 Θεραπεία</h5><p>Αντιβιοτικά — αποτελεσματική.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-eye">Ιϊκά</div>
+    <div class="card-grid" style="margin-bottom:1.5rem">
+      <div class="card" onclick="go('hiv',document.querySelectorAll('.nav-btn')[2],2)" style="border:2px solid var(--red)">
+        <div class="card-head"><div class="card-icon" style="background:var(--red-lt)">🔴</div><div><h3>AIDS / HIV</h3><span class="badge" style="background:var(--red-lt);color:var(--red)">Ιός · Αναλυτικά →</span></div></div>
+        <div class="card-body"><p>Human Immunodeficiency Virus — Δείτε την αναλυτική ενότητα για HIV/AIDS με σύγχρονες πληροφορίες.</p><span style="font-size:.8rem;color:var(--red);font-weight:600">Αναλυτική ενότητα →</span></div>
+      </div>
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-head"><div class="card-icon" style="background:var(--purple-lt)">🟣</div><div><h3>Κονδυλώματα</h3><span class="badge" style="background:var(--purple-lt);color:var(--purple)">HPV</span></div></div>
+        <div class="card-body"><p><em>Human Papilloma Virus</em> — Υπάρχει εμβόλιο.</p><span class="expand-hint"></span></div>
+        <div class="detail">
+          <h5>Συμπτώματα (4–20 εβδ.)</h5><p>Κονδυλώματα στα γεννητικά όργανα/πρωκτό. Επανεμφανίζονται.</p>
+          <h5>⚠ Κίνδυνος</h5><p>Αυξημένη πιθανότητα καρκίνου μήτρας (HPV τύπου 16, 18).</p>
+          <h5>💊 Θεραπεία & Πρόληψη</h5><p>Κρυοθεραπεία/laser. <strong>Εμβόλιο HPV</strong> — συστήνεται σε νεαρές ηλικίες.</p>
+        </div>
+      </div>
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-head"><div class="card-icon" style="background:var(--teal-lt)">🔵</div><div><h3>Γεννητικός Έρπης</h3><span class="badge" style="background:var(--teal-lt);color:var(--teal)">HSV</span></div></div>
+        <div class="card-body"><p><em>Herpes Simplex Virus</em> — Χρόνια νόσος με περιοδικές υποτροπές.</p><span class="expand-hint"></span></div>
+        <div class="detail">
+          <h5>Συμπτώματα (3–20 ημ.)</h5><p>Πόνος/τσούξιμο → φυσαλίδες → σπάσιμο → κρούστα. Επαναλαμβανόμενο.</p>
+          <h5>⚠ Κίνδυνος</h5><p>Αυξημένη πιθανότητα καρκίνου μήτρας.</p>
+          <h5>💊 Θεραπεία</h5><p>Χωρίς οριστική θεραπεία — αντιϊικά μειώνουν συμπτώματα.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-eye">Λοιπά</div>
+    <div class="card-grid">
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-head"><div class="card-icon" style="background:var(--teal-lt)">🍄</div><div><h3>Μυκητίαση</h3><span class="badge" style="background:var(--teal-lt);color:var(--teal)">Μύκητες</span></div></div>
+        <div class="card-body"><p><em>Candida / Monilia</em></p><span class="expand-hint"></span></div>
+        <div class="detail">
+          <h5>♂</h5><p>Κνησμός βάλανου, έλκη.</p><h5>♀</h5><p>Έντονος κνησμός κόλπου, λευκό έκκριμα, ερεθισμός κατά ούρηση.</p>
+          <h5>💊</h5><p>Αντιμυκητιασικά φάρμακα.</p>
+        </div>
+      </div>
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-head"><div class="card-icon" style="background:var(--amber-lt)">🐛</div><div><h3>Ψείρες Γεννητικών</h3><span class="badge" style="background:var(--amber-lt);color:var(--amber)">Παράσιτο</span></div></div>
+        <div class="card-body"><p><em>Phthirus pubis</em> (~1,5 mm)</p><span class="expand-hint"></span></div>
+        <div class="detail">
+          <h5>Συμπτώματα</h5><p>Φαγούρα εφηβαίου, ιδίως νύχτα. Πολλοί άνδρες ασυμπτωματικοί.</p>
+          <h5>💊</h5><p>Εντομοαπωθητικές κρέμες/σαμπουάν. Πλύσιμο κλινοσκεπασμάτων.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HIV DETAILED ══ -->
+<div class="page" id="p-hiv">
+  <div class="wrap">
+    <div class="sec-eye">HIV/AIDS — Αναλυτική Ενότητα</div>
+    <h2 class="sec-h">HIV: Τι Είναι — Πώς Δρα — Σήμερα</h2>
+    <p class="sec-sub">Πληροφορίες από το σχολικό βιβλίο & τη Θετική Φωνή (positivevoice.gr)</p>
+
+    <div class="info red">
+      <h4>Ορισμός (Θετική Φωνή)</h4>
+      <p>HIV = Human Immunodeficiency Virus (Ιός Ανθρώπινης Ανοσοανεπάρκειας). Ο HIV δρα καταστρέφοντας κύτταρα του ανοσοποιητικού — τα <strong>CD4 Τ-λεμφοκύτταρα</strong> — που προστατεύουν τον οργανισμό από λοιμώξεις. Ο HIV είναι ρετροϊός: το γενετικό του υλικό (RNA) ενσωματώνεται στο DNA του ξενιστή. <strong>HIV και AIDS είναι διαφορετικά πράγματα.</strong></p>
+    </div>
+
+    <h3 style="font-family:'Literata',serif;font-size:1.4rem;margin:1.5rem 0 1rem">Τα 3 Στάδια Λοίμωξης</h3>
+    <div class="hiv-stages">
+      <div class="hiv-stage" style="border-color:var(--amber)">
+        <div class="hiv-stage-num" style="color:var(--amber)">1ο Στάδιο</div>
+        <h5>Οξεία / Πρωτολοίμωξη</h5>
+        <p>2–6 εβδομάδες μετά έκθεση. Συμπτώματα γρίπης ή καθόλου. <strong>Μεγάλη μεταδοτικότητα</strong> — πολλοί δεν γνωρίζουν ότι μολύνθηκαν.</p>
+      </div>
+      <div class="hiv-stage" style="border-color:var(--blue)">
+        <div class="hiv-stage-num" style="color:var(--blue)">2ο Στάδιο</div>
+        <h5>Χρόνια Λοίμωξη</h5>
+        <p>Μπορεί να διαρκέσει <strong>χρόνια</strong>. Συμπτώματα υποχωρούν. Ο HIV προσβάλλει σταδιακά τα CD4. Χωρίς θεραπεία, ο αριθμός CD4 μειώνεται.</p>
+      </div>
+      <div class="hiv-stage" style="border-color:var(--red)">
+        <div class="hiv-stage-num" style="color:var(--red)">3ο Στάδιο — AIDS</div>
+        <h5>Προχωρημένη HIV νόσος</h5>
+        <p>CD4 &lt; 200/μL. Ανοσοποιητικό αδυνατεί — ευκαιριακές λοιμώξεις, καρκίνος (σάρκωμα Kaposi). Χωρίς θεραπεία: θανατηφόρο.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <h3 style="font-family:'Literata',serif;font-size:1.4rem;margin-bottom:1rem">Σύγχρονη Αντιμετώπιση — Τι Ισχύει Σήμερα</h3>
+
+    <div class="feat-grid" style="margin-bottom:1.5rem">
+      <div class="feat" style="--accent:var(--green)">
+        <div class="feat-icon">💊</div>
+        <h4>Αντιρετροϊκή Αγωγή (ART)</h4>
+        <p>Σήμερα υπάρχει <strong>αποτελεσματική φαρμακευτική αγωγή</strong> που θέτει υπό έλεγχο τον ιό. Το άτομο ζει φυσιολογικά — δεν πρόκειται για κατάσταση AIDS. Το προσδόκιμο επιβίωσης είναι σχεδόν ίδιο με κάποιον χωρίς HIV. <em>(Θετική Φωνή)</em></p>
+      </div>
+      <div class="feat" style="--accent:var(--teal)">
+        <div class="feat-icon">🔬</div>
+        <h4>U=U (Undetectable = Untransmittable)</h4>
+        <p>Άτομο με HIV που λαμβάνει αγωγή και έχει <strong>μη ανιχνεύσιμο ιικό φορτίο δεν μεταδίδει τον ιό</strong>, ακόμα και χωρίς προφυλακτικό. Αυτό ονομάζεται TasP (Treatment as Prevention). <em>(Θετική Φωνή)</em></p>
+      </div>
+      <div class="feat" style="--accent:var(--blue)">
+        <div class="feat-icon">🛡️</div>
+        <h4>PrEP (Προφύλαξη πριν)</h4>
+        <p>Φαρμακευτική αγωγή για <strong>άτομα χωρίς HIV</strong> υψηλού κινδύνου. Μειώνει δραστικά τον κίνδυνο μόλυνσης. Χορηγείται από ειδικό γιατρό. <em>(Checkpoint / Θετική Φωνή)</em></p>
+      </div>
+      <div class="feat" style="--accent:var(--amber)">
+        <div class="feat-icon">⏱️</div>
+        <h4>PEP (Προφύλαξη μετά)</h4>
+        <p>Εκτακτη αγωγή <strong>εντός 72 ωρών</strong> μετά από ενδεχόμενη έκθεση. Θεραπεία ενός μήνα με αντιρετροϊκά φάρμακα. Απαιτεί άμεση προσφυγή σε νοσοκομείο/Μονάδα Λοιμώξεων. <em>(Θετική Φωνή)</em></p>
+      </div>
+    </div>
+
+    <div class="info teal">
+      <h4>🧪 Εξέταση — Checkpoint</h4>
+      <p>Τα Κέντρα Πρόληψης «<strong>Checkpoint</strong>» (Αθήνα & Θεσσαλονίκη) προσφέρουν <strong>δωρεάν, γρήγορη, εμπιστευτική</strong> εξέταση για HIV, σύφιλη, ηπατίτιδες Β & C — με μία σταγόνα αίμα από το δάχτυλο. Λειτουργούν Τρίτη–Σάββατο 12:00–20:00. Ο ΠΟΥ έχει αναγνωρίσει τα Checkpoint ως βέλτιστη πρακτική. Πηγή: <a href="https://mycheckpoint.gr" target="_blank" style="color:var(--teal)">mycheckpoint.gr</a></p>
+    </div>
+
+    <div class="info blue">
+      <h4>ℹ️ Τρόποι Μετάδοσης HIV</h4>
+      <p><strong>Μεταδίδεται:</strong> Σεξουαλική επαφή χωρίς προφυλακτικό · Κοινές σύριγγες · Μέσω πλακούντα/τοκετό/θηλασμό από μητέρα σε παιδί.<br>
+      <strong>ΔΕΝ μεταδίδεται:</strong> Αγκαλιά, χειραψία, φιλί, βήχας, κολύμβηση, σάλιο, ιδρώτας, δάκρυα, ούρα. <em>(Θετική Φωνή)</em></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COMPARE ══ -->
+<div class="page" id="p-compare">
+  <div class="wrap">
+    <div class="sec-eye">Πίνακας 12.1 Σχολικού Βιβλίου</div>
+    <h2 class="sec-h">Συγκριτικός Πίνακας ΣΜΝ</h2>
+    <p class="sec-sub">Πλήρης πίνακας — αίτιο, συμπτώματα, επιπλοκές, θεραπεία</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Νόσημα</th><th>Αίτιο</th><th>♂ Άνδρες</th><th>♀ Γυναίκες</th><th>Επιπλοκές</th><th>Θεραπεία</th></tr></thead>
+        <tbody>
+          <tr><td>Γονόρροια</td><td>Neisseria gonorrheae (βακτ.)</td><td>Επώδυνη ούρηση, πυώδες έκκριμα</td><td>Συνήθως ασυμπτωμ.</td><td>Στειρότητα, αρθρίτιδα</td><td class="yes">✓ Αντιβιοτικά</td></tr>
+          <tr><td>Σύφιλη</td><td>Treponema pallidum (βακτ.)</td><td colspan="2">1° έλκος → 2° εξανθήματα → 3° βλάβες εγκεφ.</td><td>Θάνατος (3° στάδιο)</td><td class="yes">✓ Πενικιλίνη (1°,2°)</td></tr>
+          <tr><td>Χλαμύδια</td><td>Chlamydia trachomatis (βακτ.)</td><td>Τσούξιμο ούρησης</td><td>Συνήθως ασυμπτωμ.</td><td>Φλεγμ. πυέλου, στείρωση</td><td class="yes">✓ Αντιβιοτικά</td></tr>
+          <tr><td>AIDS / HIV</td><td>HIV (ιός)</td><td colspan="2">3 στάδια — αρχικά ασυμπτωμ. → ευκαιριακές λοιμ.</td><td>Καταστροφή ανοσοπ.</td><td class="no">ART (έλεγχος, όχι ίαση)</td></tr>
+          <tr><td>Κονδυλώματα</td><td>HPV (ιός)</td><td colspan="2">Κονδυλώματα γεννητ. περιοχής</td><td>Κίνδυνος καρκίνου μήτρας</td><td class="yes">✓ + Εμβόλιο HPV</td></tr>
+          <tr><td>Γεν. Έρπης</td><td>HSV (ιός)</td><td colspan="2">Φυσαλίδες, επανεμφανίσεις</td><td>Κίνδυνος καρκίνου μήτρας</td><td class="no">Αντιϊικά (συμπτώματα)</td></tr>
+          <tr><td>Μυκητίαση</td><td>Candida/Monilia (μύκητες)</td><td>Κνησμός, έλκη</td><td>Κνησμός, λευκό έκκριμα</td><td>Συνήθως χωρίς σοβαρές</td><td class="yes">✓ Αντιμυκητιασικά</td></tr>
+          <tr><td>Ψείρες</td><td>Phthirus pubis (αρθρόποδο)</td><td>Φαγούρα (νύχτα)</td><td>Φαγούρα εφηβαίου</td><td>Δευτεροπαθείς λοιμ.</td><td class="yes">✓ Εντομοαπωθητικά</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info amber" style="margin-top:1.5rem">
+      <h4>⚠ Σημαντικό</h4>
+      <p>Πολλά ΣΜΝ είναι <strong>ασυμπτωματικά</strong> ιδίως σε γυναίκες. Σύμφωνα με το My Checkpoint, τακτικός έλεγχος συστήνεται για HIV, σύφιλη, ηπατίτιδες Α/Β/C, κονδυλώματα, χλαμύδια και γονόρροια — ακόμα και χωρίς συμπτώματα.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PREVENTION ══ -->
+<div class="page" id="p-prevention">
+  <div class="wrap">
+    <div class="sec-eye">Πρόληψη & Υγεία</div>
+    <h2 class="sec-h">Πώς Προστατευόμαστε;</h2>
+    <p class="sec-sub">Τρόποι ζωής και σεξουαλική υγεία — σχολικό βιβλίο & σύγχρονες οδηγίες</p>
+    <div class="feat-grid" style="margin-bottom:1.5rem">
+      <div class="feat" style="--accent:var(--green)"><div class="feat-icon">🛡️</div><h4>Προφυλακτικό</h4><p>Ανδρικό ή γυναικείο — <strong>μοναδική μέθοδος</strong> ταυτόχρονης προστασίας από σύλληψη ΚΑΙ ΣΜΝ. Μειώνει σημαντικά κίνδυνο HIV και άλλων ΣΜΝ.</p></div>
+      <div class="feat" style="--accent:var(--purple)"><div class="feat-icon">💉</div><h4>Εμβολιασμός HPV</h4><p>Προστατεύει από κονδυλώματα και μειώνει κίνδυνο καρκίνου μήτρας. Συστήνεται από νεαρή ηλικία. Εμβόλια υπάρχουν και για ηπατίτιδες Α & Β.</p></div>
+      <div class="feat" style="--accent:var(--teal)"><div class="feat-icon">🩺</div><h4>Τακτικός Έλεγχος</h4><p>Δωρεάν & εμπιστευτικά στα Checkpoint (Αθήνα & Θεσσαλονίκη) για HIV, σύφιλη, ηπατίτιδες. Ειδικά μετά από επαφή υψηλού κινδύνου. <a href="https://mycheckpoint.gr" target="_blank" style="color:var(--teal)">mycheckpoint.gr</a></p></div>
+      <div class="feat" style="--accent:var(--blue)"><div class="feat-icon">💊</div><h4>PrEP — Πριν την Έκθεση</h4><p>Για άτομα υψηλού κινδύνου: φαρμακευτική αγωγή που μειώνει δραστικά τον κίνδυνο HIV. Από ειδικό γιατρό. <em>(Θετική Φωνή)</em></p></div>
+      <div class="feat" style="--accent:var(--amber)"><div class="feat-icon">⏱️</div><h4>PEP — Μετά την Έκθεση</h4><p>Εντός 72 ωρών από πιθανή έκθεση σε HIV: άμεσα σε νοσοκομείο/Μονάδα Λοιμώξεων. Αγωγή 1 μήνα. <em>(Θετική Φωνή)</em></p></div>
+      <div class="feat" style="--accent:var(--red)"><div class="feat-icon">🗣️</div><h4>Ενημέρωση Συντρόφου</h4><p>Σε διάγνωση ΣΜΝ: <strong>άμεση ενημέρωση κάθε πρόσφατου ερωτικού συντρόφου</strong> — ηθικό και ιατρικό καθήκον (σχολικό βιβλίο).</p></div>
+    </div>
+    <div class="info red">
+      <h4>🔴 Συμπτώματα που απαιτούν άμεσο έλεγχο</h4>
+      <p>Πόνος/ερεθισμός γεννητικής περιοχής · Τσούξιμο κατά ούρηση · Μη φυσιολογικά εκκρίματα · Διογκωμένοι λεμφαδένες · Πληγές/φουσκάλες · Εξανθήματα χωρίς αιτία.</p>
+    </div>
+    <div class="info green">
+      <h4>✅ Βασικές Αρχές Πρόληψης (Σχολικό Βιβλίο)</h4>
+      <p>«Η αποχή και η πιστή μονογαμική σχέση προσφέρουν λύσεις ενάντια στα αφροδίσια νοσήματα και ειδικότερα στο AIDS. Όσοι έχουν πολλούς ερωτικούς συντρόφους θα πρέπει απαραίτητα να χρησιμοποιούν προφυλακτικό.»</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VS ══ -->
+<div class="page" id="p-vs">
+  <div class="wrap">
+    <div class="sec-eye">Στόχος 7 — Οδηγίες ΙΕΠ 2025–26</div>
+    <h2 class="sec-h">Αντισύλληψη vs Πρόληψη ΣΜΝ</h2>
+    <p class="sec-sub">Κρίσιμη διάκριση — ποιες μέθοδοι αντισύλληψης προστατεύουν και από ΣΜΝ;</p>
+    <div class="vs-grid">
+      <div class="vs-card vs-no">
+        <h3>❌ ΔΕΝ Προστατεύουν από ΣΜΝ</h3>
+        <ul>
+          <li>Αντισυλληπτικό χάπι (COC)</li><li>Mini-pill (προγεσταγόνο)</li>
+          <li>Ορμονική ένεση (Depo-Provera)</li><li>Υποδόριο εμφύτευμα</li>
+          <li>Ενδομήτρια συσκευή IUD (spiral)</li><li>Διάφραγμα</li>
+          <li>Σπερματοκτόνα</li><li>Ημερολογιακή μέθοδος</li>
+          <li>Μέθοδος διακοπής</li><li>Βασεκτομή / Απολίνωση</li>
+        </ul>
+      </div>
+      <div class="vs-card vs-yes">
+        <h3>✅ Προστατεύουν από ΣΜΝ</h3>
+        <ul>
+          <li>🛡️ Ανδρικό προφυλακτικό</li>
+          <li>🛡️ Γυναικείο προφυλακτικό (FC2)</li>
+        </ul>
+        <div class="info green" style="margin-top:1rem">
+          <h4>Γιατί μόνο τα προφυλακτικά;</h4>
+          <p>Επειδή αποτελούν <strong>φυσικό εμπόδιο</strong> που εμποδίζει επαφή βλεννογόνων και ανταλλαγή βιολογικών υγρών.</p>
+        </div>
+      </div>
+    </div>
+    <div class="info teal" style="margin-top:1.5rem">
+      <h4>💡 Διπλή Προστασία</h4>
+      <p>Για μέγιστη προστασία τόσο από σύλληψη όσο και από ΣΜΝ: <strong>χρήση προφυλακτικού + μία αξιόπιστη αντισυλληπτική μέθοδος</strong> ταυτόχρονα.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GLOSSARY ══ -->
+<div class="page" id="p-glossary">
+  <div class="wrap">
+    <div class="sec-eye">My Checkpoint & Θετική Φωνή</div>
+    <h2 class="sec-h">Λεξικό ΣΜΝ</h2>
+    <p class="sec-sub">Βασικοί όροι σεξουαλικής υγείας — πηγές: <a href="https://mycheckpoint.gr" target="_blank" style="color:var(--accent)">mycheckpoint.gr</a> & <a href="https://positivevoice.gr" target="_blank" style="color:var(--accent)">positivevoice.gr</a></p>
+    <div class="glossary">
+      <div class="gloss-item"><div class="gloss-term">HIV (Human Immunodeficiency Virus)</div><div class="gloss-def">Ιός Ανθρώπινης Ανοσοανεπάρκειας. Καταστρέφει τα CD4 Τ-λεμφοκύτταρα αδυνατίζοντας το ανοσοποιητικό σύστημα. Είναι ρετροϊός με RNA γενετικό υλικό.</div><div class="gloss-src">Θετική Φωνή</div></div>
+      <div class="gloss-item"><div class="gloss-term">AIDS (Acquired Immune Deficiency Syndrome)</div><div class="gloss-def">Σύνδρομο Επίκτητης Ανοσοποιητικής Ανεπάρκειας. Το 3ο στάδιο HIV λοίμωξης — CD4 &lt;200/μL. Δεν κάθε άτομο με HIV αναπτύσσει AIDS εφόσον λαμβάνει αγωγή.</div><div class="gloss-src">Θετική Φωνή</div></div>
+      <div class="gloss-item"><div class="gloss-term">ART (Antiretroviral Therapy) / Αντιρετροϊκή Αγωγή</div><div class="gloss-def">Φαρμακευτική αγωγή που θέτει υπό έλεγχο τον HIV. Δεν αποτελεί θεραπεία (ίαση) αλλά καθιστά τη λοίμωξη χρόνιο, διαχειρίσιμο νόσημα. Το προσδόκιμο επιβίωσης φτάνει το φυσιολογικό.</div><div class="gloss-src">Θετική Φωνή</div></div>
+      <div class="gloss-item"><div class="gloss-term">U=U (Undetectable = Untransmittable)</div><div class="gloss-def">Μη ανιχνεύσιμος = Μη μεταδοτικός. Άτομο με HIV που έχει μη ανιχνεύσιμο ιικό φορτίο λόγω αγωγής δεν μπορεί να μεταδώσει τον ιό σεξουαλικά.</div><div class="gloss-src">Θετική Φωνή</div></div>
+      <div class="gloss-item"><div class="gloss-term">TasP (Treatment as Prevention)</div><div class="gloss-def">Θεραπεία ως Πρόληψη. Η αντιρετροϊκή αγωγή μειώνει δραστικά το ιικό φορτίο καθιστώντας τον ασθενή μη μεταδοτικό. Βλ. U=U.</div><div class="gloss-src">Θετική Φωνή</div></div>
+      <div class="gloss-item"><div class="gloss-term">PrEP (Pre-Exposure Prophylaxis)</div><div class="gloss-def">Προφύλαξη πριν την Έκθεση. Φαρμακευτική αγωγή για άτομα χωρίς HIV υψηλού κινδύνου, που μειώνει δραστικά την πιθανότητα μόλυνσης. Χορηγείται από ειδικό.</div><div class="gloss-src">Θετική Φωνή / Checkpoint</div></div>
+      <div class="gloss-item"><div class="gloss-term">PEP (Post-Exposure Prophylaxis)</div><div class="gloss-def">Προφύλαξη μετά την Έκθεση. Έκτακτη αγωγή εντός 72 ωρών από ενδεχόμενη έκθεση σε HIV. Θεραπεία 1 μήνα με αντιρετροϊκά. Απαιτεί άμεση ιατρική φροντίδα.</div><div class="gloss-src">Θετική Φωνή</div></div>
+      <div class="gloss-item"><div class="gloss-term">Ιικό Φορτίο (Viral Load)</div><div class="gloss-def">Η ποσότητα του HIV στο αίμα. Μη ανιχνεύσιμο ιικό φορτίο σημαίνει ότι η αγωγή λειτουργεί αποτελεσματικά.</div><div class="gloss-src">Θετική Φωνή</div></div>
+      <div class="gloss-item"><div class="gloss-term">Οροθετικός / Οροθετική</div><div class="gloss-def">Άτομο που έχει διαγνωστεί θετικό στον HIV. Με σωστή αγωγή ζει φυσιολογικά. Η διάγνωση δεν αποτελεί «θανατική καταδίκη».</div><div class="gloss-src">Θετική Φωνή</div></div>
+      <div class="gloss-item"><div class="gloss-term">ΣΜΝ / ΣΜΛ (Σεξουαλικώς Μεταδιδόμενα Νοσήματα/Λοιμώξεις)</div><div class="gloss-def">Λοιμώξεις που μεταδίδονται κυρίως μέσω σεξουαλικής επαφής. Σύμφωνα με το My Checkpoint: HIV, ηπατίτιδες Α/Β/C, κονδυλώματα, χλαμύδια, γονόρροια, σύφιλη είναι τα πιο σημαντικά.</div><div class="gloss-src">My Checkpoint</div></div>
+      <div class="gloss-item"><div class="gloss-term">CD4 / T-λεμφοκύτταρα</div><div class="gloss-def">Κύτταρα του ανοσοποιητικού συστήματος που ο HIV στοχεύει και καταστρέφει. Ο αριθμός τους (&lt;200/μL) καθορίζει την είσοδο στο 3ο στάδιο (AIDS).</div><div class="gloss-src">Θετική Φωνή / Σχολικό Βιβλίο</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div class="page" id="p-quiz">
+  <div class="wrap" style="max-width:760px">
+    <div class="sec-eye">Αξιολόγηση</div>
+    <h2 class="sec-h">Quiz — ΣΜΝ</h2>
+    <p class="sec-sub">8 ερωτήσεις πολλαπλής επιλογής · Κλικ για απάντηση</p>
+
+    <div class="quiz-q" id="qq1">
+      <div class="q-meta">Γνώση</div><div class="q-text">Q1 — Ποια μέθοδος αντισύλληψης προστατεύει ΕΠΙΣΗΣ από ΣΜΝ;</div>
+      <div class="q-opts">
+        <button class="opt" onclick="ans('qq1','A','B')"><span class="opt-ltr">Α</span>Αντισυλληπτικό χάπι</button>
+        <button class="opt" onclick="ans('qq1','B','B')"><span class="opt-ltr">Β</span>Ανδρικό/γυναικείο προφυλακτικό</button>
+        <button class="opt" onclick="ans('qq1','C','B')"><span class="opt-ltr">Γ</span>Ενδομήτρια συσκευή (IUD)</button>
+        <button class="opt" onclick="ans('qq1','D','B')"><span class="opt-ltr">Δ</span>Εμφύτευμα (Nexplanon)</button>
+      </div>
+      <div class="q-fb">✅ Μόνο τα προφυλακτικά αποτελούν φυσικό εμπόδιο που εμποδίζει επαφή βλεννογόνων — άρα προστατεύουν από ΣΜΝ ΚΑΙ σύλληψη ταυτόχρονα.</div>
+    </div>
+
+    <div class="quiz-q" id="qq2">
+      <div class="q-meta">HIV/AIDS</div><div class="q-text">Q2 — Τι σημαίνει U=U στο πλαίσιο του HIV;</div>
+      <div class="q-opts">
+        <button class="opt" onclick="ans('qq2','A','C')"><span class="opt-ltr">Α</span>Unvaccinated = Unprotected</button>
+        <button class="opt" onclick="ans('qq2','B','C')"><span class="opt-ltr">Β</span>Unknown = Unsafe</button>
+        <button class="opt" onclick="ans('qq2','C','C')"><span class="opt-ltr">Γ</span>Undetectable = Untransmittable (Μη ανιχνεύσιμος = Μη μεταδοτικός)</button>
+        <button class="opt" onclick="ans('qq2','D','C')"><span class="opt-ltr">Δ</span>Untreated = Undocumented</button>
+      </div>
+      <div class="q-fb">✅ U=U σημαίνει ότι άτομο με HIV που λαμβάνει αγωγή και έχει μη ανιχνεύσιμο ιικό φορτίο δεν μπορεί να μεταδώσει τον ιό σεξουαλικά. (Θετική Φωνή)</div>
+    </div>
+
+    <div class="quiz-q" id="qq3">
+      <div class="q-meta">Κατανόηση</div><div class="q-text">Q3 — Ποιο βακτήριο προκαλεί τη γονόρροια;</div>
+      <div class="q-opts">
+        <button class="opt" onclick="ans('qq3','A','A')"><span class="opt-ltr">Α</span>Neisseria gonorrheae</button>
+        <button class="opt" onclick="ans('qq3','B','A')"><span class="opt-ltr">Β</span>Treponema pallidum</button>
+        <button class="opt" onclick="ans('qq3','C','A')"><span class="opt-ltr">Γ</span>Chlamydia trachomatis</button>
+        <button class="opt" onclick="ans('qq3','D','A')"><span class="opt-ltr">Δ</span>Candida albicans</button>
+      </div>
+      <div class="q-fb">✅ Neisseria gonorrheae είναι το βακτήριο της γονόρροιας. Treponema pallidum → σύφιλη, Chlamydia → χλαμύδια, Candida → μυκητίαση.</div>
+    </div>
+
+    <div class="quiz-q" id="qq4">
+      <div class="q-meta">Εφαρμογή</div><div class="q-text">Q4 — Η PEP πρέπει να ληφθεί εντός πόσων ωρών από πιθανή έκθεση σε HIV;</div>
+      <div class="q-opts">
+        <button class="opt" onclick="ans('qq4','A','B')"><span class="opt-ltr">Α</span>24 ώρες</button>
+        <button class="opt" onclick="ans('qq4','B','B')"><span class="opt-ltr">Β</span>72 ώρες</button>
+        <button class="opt" onclick="ans('qq4','C','B')"><span class="opt-ltr">Γ</span>1 εβδομάδα</button>
+        <button class="opt" onclick="ans('qq4','D','B')"><span class="opt-ltr">Δ</span>1 μήνας</button>
+      </div>
+      <div class="q-fb">✅ Η PEP (Post-Exposure Prophylaxis) πρέπει να ξεκινήσει εντός 72 ωρών από την πιθανή έκθεση. Είναι θεραπεία 1 μήνα με αντιρετροϊκά φάρμακα. (Θετική Φωνή)</div>
+    </div>
+
+    <div class="quiz-q" id="qq5">
+      <div class="q-meta">Σύνθεση</div><div class="q-text">Q5 — Ποια νοσήματα συνδέονται με αυξημένο κίνδυνο καρκίνου μήτρας;</div>
+      <div class="q-opts">
+        <button class="opt" onclick="ans('qq5','A','D')"><span class="opt-ltr">Α</span>Γονόρροια & Σύφιλη</button>
+        <button class="opt" onclick="ans('qq5','B','D')"><span class="opt-ltr">Β</span>AIDS & Χλαμύδια</button>
+        <button class="opt" onclick="ans('qq5','C','D')"><span class="opt-ltr">Γ</span>Μυκητίαση & Ψείρες</button>
+        <button class="opt" onclick="ans('qq5','D','D')"><span class="opt-ltr">Δ</span>Κονδυλώματα (HPV) & Γεννητικός Έρπης</button>
+      </div>
+      <div class="q-fb">✅ HPV (κονδυλώματα) και HSV (γεννητικός έρπης) έχουν συνδεθεί με αυξημένη πιθανότητα καρκίνου μήτρας. Γι' αυτό το τεστ Παπανικολάου και το εμβόλιο HPV είναι κρίσιμα.</div>
+    </div>
+
+    <div class="quiz-q" id="qq6">
+      <div class="q-meta">Κριτική Σκέψη</div><div class="q-text">Q6 — Γιατί η σύφιλη θεωρείται ιδιαίτερα επικίνδυνη, παρότι η πληγή του 1ου σταδίου εξαφανίζεται;</div>
+      <div class="q-opts">
+        <button class="opt" onclick="ans('qq6','A','C')"><span class="opt-ltr">Α</span>Επειδή μεταδίδεται αεροφερόμενα</button>
+        <button class="opt" onclick="ans('qq6','B','C')"><span class="opt-ltr">Β</span>Επειδή δεν υπάρχει θεραπεία</button>
+        <button class="opt" onclick="ans('qq6','C','C')"><span class="opt-ltr">Γ</span>Η εξαφάνιση της πληγής παραπλανά — η νόσος συνεχίζει να εξελίσσεται σιωπηλά έως το θανατηφόρο 3ο στάδιο</button>
+        <button class="opt" onclick="ans('qq6','D','C')"><span class="opt-ltr">Δ</span>Επειδή προκαλεί άμεση στειρότητα</button>
+      </div>
+      <div class="q-fb">✅ Η εξαφάνιση της πληγής παραπλανά τον ασθενή ότι «θεραπεύτηκε». Αλλά η νόσος εξελίσσεται στο 2ο και 3ο στάδιο, οδηγώντας σε βαριές νευρολογικές βλάβες και θάνατο χωρίς θεραπεία.</div>
+    </div>
+
+    <div class="quiz-q" id="qq7">
+      <div class="q-meta">Εφαρμογή</div><div class="q-text">Q7 — Ένα ζευγάρι χρησιμοποιεί αντισυλληπτικό χάπι. Ο/Η σύντροφος διαγνωστεί με χλαμύδια. Τι ισχύει;</div>
+      <div class="q-opts">
+        <button class="opt" onclick="ans('qq7','A','B')"><span class="opt-ltr">Α</span>Το χάπι τους προστατεύει — δεν χρειάζεται ανησυχία</button>
+        <button class="opt" onclick="ans('qq7','B','B')"><span class="opt-ltr">Β</span>Το χάπι ΔΕΝ προστατεύει από χλαμύδια — και οι δύο πρέπει να εξεταστούν και θεραπευτούν</button>
+        <button class="opt" onclick="ans('qq7','C','B')"><span class="opt-ltr">Γ</span>Μόνο αυτός/αυτή με συμπτώματα χρειάζεται θεραπεία</button>
+        <button class="opt" onclick="ans('qq7','D','B')"><span class="opt-ltr">Δ</span>Τα χλαμύδια δεν μεταδίδονται αν ο άλλος χρησιμοποιεί αντισύλληψη</button>
+      </div>
+      <div class="q-fb">✅ Το αντισυλληπτικό χάπι δεν προστατεύει από ΣΜΝ. Και οι δύο σύντροφοι πρέπει να εξεταστούν — τα χλαμύδια είναι συνήθως ασυμπτωματικά, ιδίως σε γυναίκες.</div>
+    </div>
+
+    <div class="quiz-q" id="qq8">
+      <div class="q-meta">HIV — Σύγχρονη Πληροφόρηση</div><div class="q-text">Q8 — Ποια δήλωση για το HIV σήμερα είναι ΣΩΣΤΗ;</div>
+      <div class="q-opts">
+        <button class="opt" onclick="ans('qq8','A','D')"><span class="opt-ltr">Α</span>Το AIDS αναπτύσσεται αναπόφευκτα σε όλα τα άτομα με HIV</button>
+        <button class="opt" onclick="ans('qq8','B','D')"><span class="opt-ltr">Β</span>Άτομο με HIV δεν μπορεί να εργαστεί ή να ζήσει φυσιολογικά</button>
+        <button class="opt" onclick="ans('qq8','C','D')"><span class="opt-ltr">Γ</span>Δεν υπάρχει καμία θεραπεία ή φάρμακο για τον HIV</button>
+        <button class="opt" onclick="ans('qq8','D','D')"><span class="opt-ltr">Δ</span>Με αντιρετροϊκή αγωγή, άτομο με HIV ζει φυσιολογικά και μπορεί να έχει μη ανιχνεύσιμο ιικό φορτίο (U=U)</button>
+      </div>
+      <div class="q-fb">✅ Σήμερα η λοίμωξη HIV είναι ένα χρόνιο, διαχειρίσιμο νόσημα. Με σωστή αγωγή το άτομο ζει φυσιολογικά και με μη ανιχνεύσιμο ιικό φορτίο δεν μεταδίδει τον ιό (U=U). (Θετική Φωνή)</div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bnav">
+  <button class="bnav-btn active" onclick="go('home',null,0)">Αρχική</button>
+  <button class="bnav-btn" onclick="go('diseases',null,1)">ΣΜΝ</button>
+  <button class="bnav-btn" onclick="go('hiv',null,2)">HIV</button>
+  <button class="bnav-btn" onclick="go('compare',null,3)">Πίνακας</button>
+  <button class="bnav-btn" onclick="go('prevention',null,4)">Πρόληψη</button>
+  <button class="bnav-btn" onclick="go('vs',null,5)">vs ΣΜΝ</button>
+  <button class="bnav-btn" onclick="go('glossary',null,6)">Λεξικό</button>
+  <button class="bnav-btn" onclick="go('quiz',null,7)">Quiz</button>
+</div>
+
+<script>
+const PAGES=['home','diseases','hiv','compare','prevention','vs','glossary','quiz'];
+let curr=0;
+function go(id,btn,idx){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
+  const i=idx!==undefined?idx:PAGES.indexOf(id);
+  curr=i;
+  document.querySelectorAll('.nav-btn')[i]?.classList.add('active');
+  document.querySelectorAll('.bnav-btn')[i]?.classList.add('active');
+  document.getElementById('pbar').style.width=((i+1)/PAGES.length*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleCard(el){el.classList.toggle('open')}
+function ans(qid,chosen,correct){
+  const card=document.getElementById(qid);
+  if(card.dataset.done)return;
+  card.dataset.done=1;
+  const opts=card.querySelectorAll('.opt');
+  const letters=['A','B','C','D'];
+  const ok=chosen===correct;
+  opts.forEach((o,i)=>{
+    o.disabled=true;
+    const l=letters[i];
+    if(l===correct)o.classList.add('correct');
+    if(l===chosen&&!ok)o.classList.add('wrong');
+    if(l!==chosen&&l!==correct)o.classList.add('reveal');
+    o.querySelector('.opt-ltr').textContent=l===correct?'✓':l===chosen?'✗':l;
+  });
+  const fb=card.querySelector('.q-fb');
+  if(!ok){fb.classList.add('show-w');fb.textContent='❌ Λάθος. '+fb.textContent.replace(/^[✅❌]\s*/,'');}
+  else fb.classList.add('show-c');
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'&&curr<PAGES.length-1)go(PAGES[curr+1],null,curr+1);
+  if(e.key==='ArrowLeft'&&curr>0)go(PAGES[curr-1],null,curr-1);
+});
+</script>
+</body>
+</html>

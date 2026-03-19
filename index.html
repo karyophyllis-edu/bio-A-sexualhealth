@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Βιολογία Α΄ Λυκείου — Κεφάλαιο 12 | Εκπαιδευτικό Υλικό</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e1c2e;--navy:#0f2942;--blue:#1b5fad;--teal:#0b8793;--teal-lt:#c2ebf0;
+  --red:#c0392b;--green:#1a6b3a;--green-lt:#d0f0dc;--sage:#2e6b5a;--sage-lt:#d0ebe4;
+  --amber:#b06a00;--amber-lt:#fff0cc;--purple:#5b3fa0;--purple-lt:#e8e0ff;
+  --white:#fff;--off:#f4f8fc;--mid:#4a5e78;--muted:#8a9bb5;
+  --border:rgba(30,58,95,.12);--shadow:0 4px 24px rgba(14,28,46,.10);--r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--off);color:var(--ink);min-height:100vh}
+h1,h2,h3{font-family:'Literata',serif;line-height:1.2}
+
+/* HEADER */
+.site-header{
+  background:linear-gradient(135deg,var(--navy) 0%,#163a60 100%);
+  padding:3.5rem 2rem 3rem;text-align:center;position:relative;overflow:hidden;
+}
+.site-header::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(11,135,147,.3) 0%,transparent 60%);
+}
+.header-klass{
+  display:inline-block;background:rgba(11,135,147,.2);border:1px solid rgba(11,135,147,.45);
+  color:var(--teal-lt);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:.3rem 1rem;border-radius:30px;margin-bottom:1.2rem;position:relative;
+}
+.site-header h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--white);position:relative;margin-bottom:.5rem}
+.site-header h1 em{color:var(--teal-lt);font-style:italic}
+.site-header p{font-size:1rem;color:var(--muted);max-width:560px;margin:0 auto;position:relative}
+
+/* MAIN */
+.main{max-width:1100px;margin:0 auto;padding:3rem 1.5rem 5rem}
+
+/* SECTION HEADER */
+.section-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;margin-top:2.5rem}
+.section-row::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--teal);white-space:nowrap}
+
+/* MODULE GRID */
+.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.3rem}
+
+/* MODULE CARD */
+.module-card{
+  background:var(--white);border-radius:var(--r);border:1px solid var(--border);
+  box-shadow:var(--shadow);overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s;
+  text-decoration:none;color:inherit;
+}
+.module-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(14,28,46,.14)}
+.module-card-accent{height:6px;background:var(--teal)}
+.module-card-body{padding:1.4rem;flex:1;display:flex;flex-direction:column}
+.module-card-icon{font-size:2.2rem;margin-bottom:.8rem}
+.module-card h3{font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:.4rem}
+.module-card p{font-size:.85rem;color:var(--mid);line-height:1.6;flex:1;margin-bottom:1rem}
+.module-card-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.tag{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:.2rem .55rem;border-radius:4px}
+.module-card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.8rem 1.4rem;border-top:1px solid var(--border);background:var(--off);
+}
+.module-card-footer .link-label{font-size:.8rem;font-weight:700;color:var(--teal)}
+.module-card-footer .arrow{font-size:1.1rem;color:var(--teal)}
+
+/* FEATURED (large) */
+.module-card.featured{grid-column:span 2}
+@media(max-width:700px){.module-card.featured{grid-column:span 1}}
+
+/* INFO BOX */
+.about-box{
+  background:var(--navy);border-radius:var(--r);padding:2rem;color:rgba(255,255,255,.8);
+  margin-bottom:2rem;
+}
+.about-box h2{font-size:1.4rem;color:var(--white);margin-bottom:.8rem}
+.about-box p{font-size:.88rem;line-height:1.7;margin-bottom:.6rem}
+.about-box a{color:var(--teal-lt)}
+.credits{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.2rem}
+.credit-item{background:rgba(255,255,255,.08);border-radius:8px;padding:.5rem .9rem;font-size:.78rem}
+.credit-item a{color:var(--teal-lt);text-decoration:none}
+.credit-item a:hover{text-decoration:underline}
+
+/* FOOTER */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.5);padding:2.5rem 2rem;text-align:center;font-size:.82rem}
+.site-footer a{color:var(--teal-lt)}
+
+@media(max-width:640px){.main{padding:2rem 1rem 4rem}.module-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-klass">Βιολογία Α΄ Λυκείου · Κεφάλαιο 12</div>
+  <h1>Αναπαραγωγή & <em>Ανάπτυξη</em></h1>
+  <p>Διαδραστικό Εκπαιδευτικό Υλικό — Σχολικό Έτος 2025–2026</p>
+</header>
+
+<main class="main">
+
+  <!-- ABOUT -->
+  <div class="about-box">
+    <h2>📚 Σχετικά με αυτό το Repository</h2>
+    <p>Συλλογή διαδραστικών HTML παρουσιάσεων για το <strong>Κεφάλαιο 12 — Αναπαραγωγή & Ανάπτυξη</strong> του σχολικού βιβλίου Βιολογίας Α΄ Λυκείου. Όλο το υλικό είναι σύμφωνο με την ύλη και τις Οδηγίες Διδασκαλίας ΙΕΠ 2025–26.</p>
+    <p>Κάθε HTML είναι <strong>αυτόνομο αρχείο</strong> — χρησιμοποιεί μόνο Google Fonts (σύνδεση internet). Δεν απαιτείται εγκατάσταση. Πλοηγηθείτε με τα πλήκτρα ←/→.</p>
+    <div class="credits">
+      <div class="credit-item">📖 Βιβλίο: Καστορίνη κ.ά. (ΙΤΥΕ Διόφαντος)</div>
+      <div class="credit-item">📋 Ύλη: <a href="https://www.iep.edu.gr" target="_blank">ΙΕΠ 2025–26</a></div>
+      <div class="credit-item">🔬 HIV/AIDS: <a href="https://positivevoice.gr" target="_blank">Θετική Φωνή</a></div>
+      <div class="credit-item">🩺 ΣΜΝ Λεξικό: <a href="https://mycheckpoint.gr" target="_blank">My Checkpoint</a></div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE HTML -->
+  <div class="section-row"><span class="section-label">Διαδραστικές Παρουσιάσεις</span></div>
+  <div class="module-grid">
+
+    <a class="module-card" href="ΣΜΝ_διαδραστικο.html">
+      <div class="module-card-accent" style="background:var(--red)"></div>
+      <div class="module-card-body">
+        <div class="module-card-icon">🦠</div>
+        <h3>Σεξουαλικώς Μεταδιδόμενα Νοσήματα</h3>
+        <p>Όλα τα ΣΜΝ (βακτηριακά, ιϊκά, άλλα), HIV/AIDS αναλυτικά με σύγχρονες πληροφορίες (U=U, PrEP, PEP), Λεξικό ΣΜΝ, Αντισύλληψη vs ΣΜΝ, Quiz 8 ερωτήσεων.</p>
+        <div class="module-card-tags">
+          <span class="tag" style="background:var(--red-lt);color:var(--red)">ΣΜΝ</span>
+          <span class="tag" style="background:var(--teal-lt);color:var(--teal)">HIV/AIDS</span>
+          <span class="tag" style="background:var(--purple-lt);color:var(--purple)">Λεξικό</span>
+          <span class="tag" style="background:var(--green-lt);color:var(--green)">Quiz</span>
+        </div>
+      </div>
+      <div class="module-card-footer">
+        <span class="link-label">8 Ενότητες · Quiz</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a class="module-card" href="αντισυλληψη_διαδραστικο.html">
+      <div class="module-card-accent" style="background:var(--blue)"></div>
+      <div class="module-card-body">
+        <div class="module-card-icon">💊</div>
+        <h3>Αντισύλληψη</h3>
+        <p>Μέθοδοι αντισύλληψης συσχετισμένες με τον μηχανισμό γονιμοποίησης. Στάδιο παρέμβασης κάθε μεθόδου, ανατομική σύνδεση, συγκριτικός πίνακας, ερωτήσεις κατανόησης.</p>
+        <div class="module-card-tags">
+          <span class="tag" style="background:var(--blue-lt);color:var(--blue)">Αντισύλληψη</span>
+          <span class="tag" style="background:var(--teal-lt);color:var(--teal)">Γονιμοποίηση</span>
+          <span class="tag" style="background:var(--amber-lt);color:var(--amber)">Ανατομία</span>
+        </div>
+      </div>
+      <div class="module-card-footer">
+        <span class="link-label">9 Ενότητες · Ερωτήσεις</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a class="module-card" href="gerontas.html">
+      <div class="module-card-accent" style="background:var(--sage)"></div>
+      <div class="module-card-body">
+        <div class="module-card-icon">🧓</div>
+        <h3>Ανάπτυξη μετά τον Τοκετό & Γήρας</h3>
+        <p>Στάδια ζωής (βρεφική, παιδική, εφηβεία, ενηλικίωση), μηχανισμοί γήρανσης (ελεύθερες ρίζες, εκφυλισμός κυττάρων, οστεοπόρωση), κληρονομικοί & εξωγενείς παράγοντες.</p>
+        <div class="module-card-tags">
+          <span class="tag" style="background:var(--sage-lt);color:var(--sage)">Ανάπτυξη</span>
+          <span class="tag" style="background:var(--amber-lt);color:var(--amber)">Γήρας</span>
+          <span class="tag" style="background:var(--purple-lt);color:var(--purple)">Βιολογία Γήρανσης</span>
+        </div>
+      </div>
+      <div class="module-card-footer">
+        <span class="link-label">5 Ενότητες · Quiz</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a class="module-card" href="quiz_αντισυλληψη.html">
+      <div class="module-card-accent" style="background:var(--purple)"></div>
+      <div class="module-card-body">
+        <div class="module-card-icon">📝</div>
+        <h3>Quiz Αντισύλληψης — Διαμορφωτική Αξιολόγηση</h3>
+        <p>20 ερωτήσεις: 10 Πολλαπλής Επιλογής + 10 Σωστό/Λάθος. Άμεση επανατροφοδότηση, progress bar, αποτέλεσμα ανά κατηγορία. Κατάλληλο για χρήση μέσα στην τάξη.</p>
+        <div class="module-card-tags">
+          <span class="tag" style="background:var(--purple-lt);color:var(--purple)">Πολλαπλής Επιλογής</span>
+          <span class="tag" style="background:var(--amber-lt);color:var(--amber)">Σωστό/Λάθος</span>
+          <span class="tag" style="background:var(--green-lt);color:var(--green)">20 Ερωτήσεις</span>
+        </div>
+      </div>
+      <div class="module-card-footer">
+        <span class="link-label">Διαμορφωτική Αξιολόγηση</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a class="module-card" href="birth-control-guide.html">
+      <div class="module-card-accent" style="background:var(--teal)"></div>
+      <div class="module-card-body">
+        <div class="module-card-icon">🌿</div>
+        <h3>Birth Control Guide <span style="font-size:.75rem;color:var(--muted)">(English)</span></h3>
+        <p>Comprehensive English-language guide to contraceptive methods, abortion information, and reproductive health. Side-by-side comparison of all methods.</p>
+        <div class="module-card-tags">
+          <span class="tag" style="background:var(--teal-lt);color:var(--teal)">English</span>
+          <span class="tag" style="background:var(--blue-lt);color:var(--blue)">Contraception</span>
+          <span class="tag" style="background:var(--green-lt);color:var(--green)">Reproductive Health</span>
+        </div>
+      </div>
+      <div class="module-card-footer">
+        <span class="link-label">4 Sections · Comparison</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- CURRICULUM ALIGNMENT -->
+  <div class="section-row" style="margin-top:3rem"><span class="section-label">Σύνδεση με Ύλη 2025–26</span></div>
+  <div style="background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden">
+    <table style="width:100%;border-collapse:collapse;font-size:.84rem">
+      <thead>
+        <tr style="background:var(--navy)">
+          <th style="padding:.75rem 1rem;text-align:left;color:var(--white);font-weight:700;font-size:.78rem">Στόχος ΙΕΠ 2025–26</th>
+          <th style="padding:.75rem 1rem;text-align:left;color:var(--white);font-weight:700;font-size:.78rem">Αρχείο</th>
+          <th style="padding:.75rem 1rem;text-align:left;color:var(--white);font-weight:700;font-size:.78rem">Κάλυψη</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:.65rem 1rem;color:var(--mid)">Στόχος 3 — Στάδια ζωής, εφηβεία</td>
+          <td style="padding:.65rem 1rem;font-weight:700"><a href="gerontas.html" style="color:var(--teal)">gerontas.html</a></td>
+          <td style="padding:.65rem 1rem;color:var(--green);font-weight:700">✓ Πλήρης</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);background:rgba(244,248,252,.7)">
+          <td style="padding:.65rem 1rem;color:var(--mid)">Στόχος 6 — Παράγοντες υγείας αναπαραγωγικού, ΣΜΝ, αντισύλληψη vs ΣΜΝ</td>
+          <td style="padding:.65rem 1rem;font-weight:700"><a href="ΣΜΝ_διαδραστικο.html" style="color:var(--teal)">ΣΜΝ_διαδραστικο.html</a></td>
+          <td style="padding:.65rem 1rem;color:var(--green);font-weight:700">✓ Πλήρης</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:.65rem 1rem;color:var(--mid)">Στόχος 7 — Διάκριση αντισύλληψης vs ΣΜΝ</td>
+          <td style="padding:.65rem 1rem;font-weight:700"><a href="αντισυλληψη_διαδραστικο.html" style="color:var(--teal)">αντισυλληψη_διαδραστικο.html</a></td>
+          <td style="padding:.65rem 1rem;color:var(--green);font-weight:700">✓ Πλήρης</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);background:rgba(244,248,252,.7)">
+          <td style="padding:.65rem 1rem;color:var(--mid)">Στόχος 8 — Μέθοδοι αντισύλληψης, πλεονεκτήματα & μειονεκτήματα</td>
+          <td style="padding:.65rem 1rem;font-weight:700"><a href="αντισυλληψη_διαδραστικο.html" style="color:var(--teal)">αντισυλληψη_διαδραστικο.html</a></td>
+          <td style="padding:.65rem 1rem;color:var(--green);font-weight:700">✓ Πλήρης</td>
+        </tr>
+        <tr>
+          <td style="padding:.65rem 1rem;color:var(--mid)">Διαμορφωτική Αξιολόγηση</td>
+          <td style="padding:.65rem 1rem;font-weight:700"><a href="quiz_αντισυλληψη.html" style="color:var(--teal)">quiz_αντισυλληψη.html</a></td>
+          <td style="padding:.65rem 1rem;color:var(--green);font-weight:700">✓ 20 ερωτήσεις</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- USAGE NOTES -->
+  <div class="section-row" style="margin-top:2.5rem"><span class="section-label">Οδηγίες Χρήσης</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem">
+    <div style="background:var(--white);border-radius:12px;border:1px solid var(--border);padding:1.2rem;box-shadow:0 2px 10px rgba(14,28,46,.07)">
+      <div style="font-size:1.5rem;margin-bottom:.5rem">💻</div>
+      <h4 style="font-size:.9rem;margin-bottom:.3rem">Προβολή στην Τάξη</h4>
+      <p style="font-size:.8rem;color:var(--mid)">Ανοίξτε το HTML αρχείο σε οποιοδήποτε browser. Πλήκτρα ←/→ για εναλλαγή ενοτήτων.</p>
+    </div>
+    <div style="background:var(--white);border-radius:12px;border:1px solid var(--border);padding:1.2rem;box-shadow:0 2px 10px rgba(14,28,46,.07)">
+      <div style="font-size:1.5rem;margin-bottom:.5rem">📱</div>
+      <h4 style="font-size:.9rem;margin-bottom:.3rem">Κινητό/Tablet</h4>
+      <p style="font-size:.8rem;color:var(--mid)">Όλα τα αρχεία είναι responsive. Οι μαθητές μπορούν να τα ανοίξουν στη συσκευή τους μέσω του GitHub Pages link.</p>
+    </div>
+    <div style="background:var(--white);border-radius:12px;border:1px solid var(--border);padding:1.2rem;box-shadow:0 2px 10px rgba(14,28,46,.07)">
+      <div style="font-size:1.5rem;margin-bottom:.5rem">🔌</div>
+      <h4 style="font-size:.9rem;margin-bottom:.3rem">Offline Χρήση</h4>
+      <p style="font-size:.8rem;color:var(--mid)">Αποθηκεύστε τα HTML αρχεία τοπικά. Απαιτείται σύνδεση μόνο για τις γραμματοσειρές (Google Fonts).</p>
+    </div>
+    <div style="background:var(--white);border-radius:12px;border:1px solid var(--border);padding:1.2rem;box-shadow:0 2px 10px rgba(14,28,46,.07)">
+      <div style="font-size:1.5rem;margin-bottom:.5rem">🎯</div>
+      <h4 style="font-size:.9rem;margin-bottom:.3rem">Quiz στην Τάξη</h4>
+      <p style="font-size:.8rem;color:var(--mid)">Το <code style="font-size:.75rem;background:var(--off);padding:.1rem .3rem;border-radius:3px">quiz_αντισυλληψη.html</code> έχει σχεδιαστεί για διαμορφωτική αξιολόγηση με άμεση ανατροφοδότηση.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>Εκπαιδευτικό υλικό για τη Βιολογία Α΄ Λυκείου · Κεφάλαιο 12 · 2025–2026</p>
+  <p style="margin-top:.4rem">Πηγές: Σχολικό Βιβλίο ΙΕΠ · <a href="https://positivevoice.gr" target="_blank">Θετική Φωνή</a> · <a href="https://mycheckpoint.gr" target="_blank">My Checkpoint</a></p>
+</footer>
+
+</body>
+</html>
